@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piyush Kumar — Data Analytics Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Piyush Kumar, Computer Science undergraduate at KIIT University focusing on Data Analytics, Python (pandas, NumPy), MySQL, Excel, and Power BI dashboards."
+  />
+  <meta name="theme-color" content="#0b0d0f" />
+
+  <!-- Technical typography: Space Grotesk (display), DM Sans (body), JetBrains Mono (code & telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="sr-only">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Piyush Kumar home">
+        <span class="brand-mark" aria-hidden="true">PK</span>
+        <span class="brand-name">Piyush Kumar</span>
+        <span class="brand-meta">data-analytics</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#work">work</a>
+        <a href="#process">pipeline</a>
+        <a href="#experience">record</a>
+        <a href="#skills">stack</a>
+        <a href="#about">about</a>
+        <a href="#contact">contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-open-modal="resume">
+          Resume <span aria-hidden="true">↗</span>
+        </button>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <nav aria-label="Mobile navigation">
+        <a href="#work">// work &amp; demo</a>
+        <a href="#process">// data pipeline</a>
+        <a href="#experience">// experience &amp; cert</a>
+        <a href="#skills">// tech stack</a>
+        <a href="#about">// about me</a>
+        <a href="#contact">// contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero (Photo Removed — Replaced with Interactive SQL/JSON Profile Console) -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to Data Analytics &amp; BI Internships</span>
+          </div>
+
+          <h1 class="hero-title">
+            Turning messy tables into <span class="hl">clear decisions.</span>
+          </h1>
+
+          <p class="hero-lede">
+            I’m Piyush Kumar, a Computer Science undergraduate at KIIT University (2024–2028).
+            I audit raw CSVs, clean inconsistent datasets in Python and MySQL, and build interactive
+            Power BI dashboards that make the takeaway obvious at a glance.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#work" class="btn btn-primary">Explore pipeline demo →</a>
+            <button type="button" class="btn btn-outline btn-sm" data-open-modal="certificate">
+              View certificate
+            </button>
+            <button type="button" class="btn-text" data-open-modal="resume">
+              resume.pdf ↗
+            </button>
+          </div>
+
+          <div class="hero-facts">
+            <div>
+              <div class="fact-label">Education</div>
+              <div class="fact-value tabular">B.Tech CSE · KIIT (8.4)</div>
+            </div>
+            <div>
+              <div class="fact-label">Internship</div>
+              <div class="fact-value">3Skill Training · 2 mos</div>
+            </div>
+            <div>
+              <div class="fact-label">Location</div>
+              <div class="fact-value">Bhubaneswar, IN</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Developer Profile Console -->
+        <aside class="console-card" aria-label="Piyush Kumar technical profile snapshot">
+          <div class="console-header">
+            <div class="console-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+
+            <div class="console-tabs" role="tablist" aria-label="Profile snippet format">
+              <button
+                type="button"
+                role="tab"
+                class="console-tab is-active"
+                aria-selected="true"
+                data-profile-tab="sql"
+              >
+                profile.sql
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="console-tab"
+                aria-selected="false"
+                data-profile-tab="json"
+              >
+                profile.json
+              </button>
+            </div>
+
+            <button type="button" class="console-copy" id="copyProfileBtn">Copy</button>
+          </div>
+
+          <div class="console-body">
+            <pre><code id="profileCodeDisplay"></code></pre>
+          </div>
+
+          <div class="console-footer">
+            <span class="console-status">● 1 row returned</span>
+            <span>cert: ID-INTERN262680</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01 Work & Interactive Analytics Workbench -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-index">// 01. WORK</div>
+          <div>
+            <h2 class="section-title">Selected project &amp; workflow demo</h2>
+            <p class="section-subtitle">
+              My featured dashboard project from my resume, paired with a live in-browser workbench showing
+              how I turn an untidy CSV into verified metrics and clean visuals.
+            </p>
+          </div>
+        </div>
+
+        <!-- Featured Resume Case Study -->
+        <article class="case-study reveal">
+          <div class="case-header">
+            <div>
+              <div class="case-kicker">FEATURED_PROJECT · RESUME</div>
+              <h3 class="case-title">Data Analysis &amp; Power BI Dashboard</h3>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Python</span>
+              <span class="tag">pandas / NumPy</span>
+              <span class="tag tag-blue">MySQL</span>
+              <span class="tag tag-pine">Power BI</span>
+              <span class="tag">Excel</span>
+            </div>
+          </div>
+
+          <div class="case-columns">
+            <div class="case-col">
+              <h4>The Problem</h4>
+              <p>
+                Raw tabular data rarely arrives ready for reporting. Before any visual makes sense,
+                inconsistent formatting, missing fields, and duplicate records have to be caught and
+                resolved so stakeholders can trust what they’re looking at.
+              </p>
+            </div>
+            <div class="case-col">
+              <h4>What I Built</h4>
+              <ul>
+                <li>Audited and cleaned a large dataset for accuracy, formatting consistency, and missing values.</li>
+                <li>Explored trends, distributions, and recurring patterns using Python and SQL queries.</li>
+                <li>Designed an interactive Power BI dashboard allowing users to slice and inspect findings visually.</li>
+              </ul>
+            </div>
+            <div class="case-col">
+              <h4>Takeaway</h4>
+              <p>
+                Turned raw, hard-to-scan spreadsheets into a single structured view that supports quicker,
+                evidence-backed review instead of manual filtering and guesswork.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Interactive Demo Workbench -->
+        <div class="workbench reveal" aria-label="Interactive Data Analytics Workbench">
+          <div class="workbench-bar">
+            <div class="workbench-title-group">
+              <span class="workbench-title">Interactive Pipeline Demo — Raw CSV → Clean Table → Dashboard</span>
+              <span class="workbench-note" id="workbenchDisclaimer">
+                Synthetic retail dataset (INR) created solely to demonstrate my cleaning and BI workflow.
+              </span>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Dataset view mode">
+              <button type="button" role="tab" class="is-active" aria-selected="true" data-wb-tab="dashboard">
+                Dashboard
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-wb-tab="raw">
+                Raw (18)
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-wb-tab="clean">
+                Cleaned (16)
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-strip" id="filterStrip">
+            <div class="filter-group">
+              <label for="filterQuarter">Quarter</label>
+              <select id="filterQuarter">
+                <option value="ALL">All Quarters</option>
+                <option value="Q1">Q1 (Jan–Mar)</option>
+                <option value="Q2">Q2 (Apr–Jun)</option>
+                <option value="Q3">Q3 (Jul–Sep)</option>
+                <option value="Q4">Q4 (Oct–Dec)</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterRegion">Region</label>
+              <select id="filterRegion">
+                <option value="ALL">All Regions</option>
+                <option value="East">East</option>
+                <option value="West">West</option>
+                <option value="North">North</option>
+                <option value="South">South</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterCategory">Category</label>
+              <select id="filterCategory">
+                <option value="ALL">All Categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Office Tech">Office Tech</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+            </div>
+
+            <button type="button" class="filter-reset" id="resetFilters">reset()</button>
+          </div>
+
+          <div class="workbench-body">
+            <!-- Dashboard Panel -->
+            <div class="workbench-panel is-active" id="panel-dashboard" role="tabpanel">
+              <div class="kpi-grid" id="kpiGrid"></div>
+
+              <div class="charts-grid">
+                <div class="chart-card">
+                  <div class="chart-head">
+                    <h4 class="chart-title">Net Revenue by Region</h4>
+                    <span class="chart-caption">hover bars · INR</span>
+                  </div>
+                  <div id="regionChartWrap"></div>
+                </div>
+
+                <div class="chart-card">
+                  <div class="chart-head">
+                    <h4 class="chart-title">Share by Category</h4>
+                    <span class="chart-caption" id="categoryCountLabel">Filtered view</span>
+                  </div>
+                  <div class="breakdown-list" id="categoryBreakdown"></div>
+                </div>
+              </div>
+
+              <div class="insight-callout" id="dynamicInsight"></div>
+            </div>
+
+            <!-- Raw Table Panel -->
+            <div class="workbench-panel" id="panel-raw" role="tabpanel">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>Date</th>
+                      <th>Region</th>
+                      <th>Category</th>
+                      <th>Units</th>
+                      <th>Price</th>
+                      <th>Discount</th>
+                      <th>Detected Issue</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rawTableBody"></tbody>
+                </table>
+              </div>
+              <div class="audit-log" id="auditLog"></div>
+            </div>
+
+            <!-- Clean Table Panel -->
+            <div class="workbench-panel" id="panel-clean" role="tabpanel">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>ISO Date</th>
+                      <th>Quarter</th>
+                      <th>Region</th>
+                      <th>Category</th>
+                      <th>Units</th>
+                      <th>Unit Price</th>
+                      <th>Discount</th>
+                      <th>Net Revenue</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cleanTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Syntax-Highlighted Code Notebook -->
+        <div class="notebook reveal" aria-label="Sample analysis snippets">
+          <div class="notebook-tabs">
+            <div class="tab-list" role="tablist" aria-label="Code language tabs" id="codeTabs"></div>
+            <button type="button" class="copy-code-btn" id="copyCodeBtn">Copy snippet</button>
+          </div>
+          <div class="notebook-meta">
+            <span id="codeLangLabel"></span>
+            <span id="codeNoteLabel"></span>
+          </div>
+          <pre><code id="codeDisplay"></code></pre>
+        </div>
+
+        <!-- Upcoming Shelf -->
+        <div class="upcoming-grid reveal" id="upcomingGrid"></div>
+      </div>
+    </section>
+
+    <!-- 02 Pipeline / Process -->
+    <section class="section section-alt" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-index">// 02. PIPELINE</div>
+          <div>
+            <h2 class="section-title">How I approach an unfamiliar dataset</h2>
+            <p class="section-subtitle">
+              Most reporting mistakes start before the first chart is drawn. I stick to a simple four-stage workflow.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-grid reveal">
+          <div class="process-step">
+            <div class="process-num">01 / AUDIT</div>
+            <h3>Inspect schema</h3>
+            <p>Check row counts, column types, missingness, date ranges, and duplicates before writing any logic.</p>
+          </div>
+          <div class="process-step">
+            <div class="process-num">02 / CLEAN</div>
+            <h3>Standardize rows</h3>
+            <p>Normalize casing, units, and dates in pandas or Power Query, documenting every assumption made on nulls.</p>
+          </div>
+          <div class="process-step">
+            <div class="process-num">03 / QUERY</div>
+            <h3>Verify in SQL</h3>
+            <p>Cross-check aggregates in MySQL using CTEs and group-bys so numbers reconcile back to source totals.</p>
+          </div>
+          <div class="process-step">
+            <div class="process-num">04 / VISUALIZE</div>
+            <h3>Ship calm BI</h3>
+            <p>Build Power BI views around the actual question — sharp hierarchy, clear filters, zero chart clutter.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Experience & Certificate -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-index">// 03. RECORD</div>
+          <div>
+            <h2 class="section-title">Experience, education &amp; credential</h2>
+            <p class="section-subtitle">
+              Hands-on internship training backed by core computer science coursework — with the actual completion certificate below.
+            </p>
+          </div>
+        </div>
+
+        <div class="exp-layout">
+          <div class="timeline reveal">
+            <article class="timeline-item">
+              <div class="timeline-date tabular">
+                2 Months<br />
+                Completed Sep 2026
+              </div>
+              <div>
+                <h3 class="timeline-role">Data Analytics Intern</h3>
+                <div class="timeline-org">3Skill Training · EdTech Pvt. Ltd.</div>
+                <ul class="timeline-body">
+                  <li>Completed a project-based 2-month internship in Data Analytics focused on practical workflows aligned with industry expectations.</li>
+                  <li>Worked hands-on with data cleaning, exploratory analysis, and visualization to convert raw datasets into structured, readable insights.</li>
+                  <li>Credential awarded on 05 September 2026 (Certificate ID: <span class="mono">ID-INTERN262680</span>).</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-date tabular">
+                2024 – 2028<br />
+                CGPA: 8.4 / 10
+              </div>
+              <div>
+                <h3 class="timeline-role">B.Tech in Computer Science &amp; Engineering</h3>
+                <div class="timeline-org">Kalinga Institute of Industrial Technology (KIIT University)</div>
+                <ul class="timeline-body">
+                  <li>Building fundamentals in programming (C, Java, Python), database systems (MySQL), and analytical problem-solving.</li>
+                  <li>Focusing elective and self-study time on practical data analysis, visualization, and reproducible notebooks.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <aside class="cert-card reveal" aria-label="Internship completion certificate">
+            <div class="cert-thumb" data-open-modal="certificate" role="button" tabindex="0" aria-label="Inspect full-size internship certificate">
+              <img
+                src="assets/certificate-preview.png"
+                alt="3Skill Training Internship Completion Certificate awarded to Piyush Kumar, ID-INTERN262680"
+                loading="lazy"
+              />
+              <span class="cert-overlay-hint">Inspect full size ↗</span>
+            </div>
+
+            <div class="cert-details">
+              <div class="cert-meta-row">
+                <span class="tag tag-pine">Verified PDF Copy</span>
+                <button type="button" class="cert-id-btn" data-copy="ID-INTERN262680" title="Copy Certificate ID">
+                  ID-INTERN262680 <span aria-hidden="true">⧉</span>
+                </button>
+              </div>
+              <p class="cert-signatories">
+                Signed by <strong>Satyajit Swain</strong> (Founder &amp; CEO) and <strong>Adil Quadri</strong> (Co-Founder &amp; COO) ·
+                DPIIT #startupindia · ISO 9001:2015 · MSME.
+              </p>
+              <div class="cert-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-open-modal="certificate">
+                  Inspect cert
+                </button>
+                <a
+                  href="assets/Certificate-INTERN262680-Piyush-Kumar.pdf"
+                  download="Certificate_INTERN262680_Piyush_Kumar.pdf"
+                  class="btn btn-outline btn-sm"
+                >
+                  Download PDF ↓
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Technical Stack -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-index">// 04. STACK</div>
+          <div>
+            <h2 class="section-title">What I actually use</h2>
+            <p class="section-subtitle">
+              No arbitrary percentage bars — just the tools in my environment and how they fit into real analysis work.
+            </p>
+          </div>
+        </div>
+
+        <div class="skills-table reveal" id="skillsTable"></div>
+      </div>
+    </section>
+
+    <!-- 05 About -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-index">// 05. ABOUT</div>
+          <div>
+            <h2 class="section-title">A bit more context</h2>
+          </div>
+        </div>
+
+        <div class="about-grid reveal">
+          <div class="about-prose">
+            <p>
+              I like problems where the answer is already sitting inside the data — it just needs
+              careful cleanup and the right query to show up.
+            </p>
+            <p>
+              I’m currently studying Computer Science at KIIT University in Bhubaneswar (Class of 2028)
+              with an 8.4 CGPA. During my two-month Data Analytics internship at 3Skill Training, I got
+              to move beyond textbook exercises and spend real time cleaning messy inputs, checking my
+              assumptions, and building dashboards that non-technical readers could follow easily.
+            </p>
+            <p>
+              Outside regular coursework, I’m sharpening my SQL query fluency, DAX modeling in Power BI,
+              and core Python workflows inside Jupyter Notebook. If your team has an internship or junior
+              role involving reporting, data preparation, or BI dashboards, I’d genuinely love to chat.
+            </p>
+          </div>
+
+          <aside class="focus-card">
+            <h3>// QUICK_SPECS</h3>
+            <ul class="focus-list">
+              <li><span>degree</span><span>B.Tech CSE (2024–2028)</span></li>
+              <li><span>cgpa</span><span class="tabular">8.4 / 10</span></li>
+              <li><span>target_roles</span><span>Data Analyst / BI Intern</span></li>
+              <li><span>core_stack</span><span>Python, SQL, Power BI, Excel</span></li>
+              <li><span>work_mode</span><span>Remote / On-site (India)</span></li>
+              <li><span>learning</span><span>DAX, Stats, ETL habits</span></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Contact -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="reveal">
+            <div class="contact-eyebrow">// 06. CONTACT</div>
+            <h2 class="contact-heading">Let’s talk about internships or projects.</h2>
+            <p class="contact-copy">
+              The fastest way to reach me is email or a quick call. If you’re hiring for a Data Analytics
+              or Business Intelligence intern, feel free to send over a role link or message.
+            </p>
+
+            <div class="direct-links">
+              <div class="direct-row">
+                <div>
+                  <span class="direct-label">Email</span>
+                  <a href="mailto:Thepiyushsingh9@gmail.com">Thepiyushsingh9@gmail.com</a>
+                </div>
+                <button type="button" class="copy-pill" data-copy="Thepiyushsingh9@gmail.com">Copy</button>
+              </div>
+
+              <div class="direct-row">
+                <div>
+                  <span class="direct-label">Phone</span>
+                  <a href="tel:+918235687968" class="tabular">+91 82356 87968</a>
+                </div>
+                <button type="button" class="copy-pill" data-copy="+91 82356 87968">Copy</button>
+              </div>
+
+              <div class="direct-row">
+                <div>
+                  <span class="direct-label">Resume</span>
+                  <a href="assets/Piyush-Kumar-Resume.pdf" download="Piyush_Kumar_Resume.pdf">
+                    Piyush_Kumar_Resume.pdf ↓
+                  </a>
+                </div>
+                <button type="button" class="copy-pill" data-open-modal="resume">Preview</button>
+              </div>
+            </div>
+          </div>
+
+          <form class="composer reveal" id="messageComposer" novalidate>
+            <h3 class="composer-title">Draft a quick note</h3>
+            <p class="composer-sub">
+              Builds a pre-filled email in your mail app or copies a clean message for LinkedIn / WhatsApp.
+            </p>
+
+            <div class="form-grid">
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="senderName">Your Name</label>
+                  <input id="senderName" name="name" type="text" placeholder="e.g. Ananya Rao" />
+                </div>
+                <div class="field">
+                  <label for="senderOrg">Company / Role</label>
+                  <input id="senderOrg" name="org" type="text" placeholder="e.g. Analytics Intern" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="senderMsg">Message</label>
+                <textarea
+                  id="senderMsg"
+                  name="message"
+                  rows="4"
+                  placeholder="Hi Piyush, we have an internship opening that might be a fit..."
+                ></textarea>
+              </div>
+
+              <div class="composer-actions">
+                <button type="submit" class="btn btn-primary btn-sm">Open email app ↗</button>
+                <button type="button" class="btn btn-outline btn-sm" id="copyMessageBtn">Copy message</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <footer class="footer-bottom">
+          <div>© <span id="yearNow"></span> Piyush Kumar · KIIT University</div>
+          <div class="footer-social">
+            <a href="assets/Certificate-INTERN262680-Piyush-Kumar.pdf" download>certificate.pdf</a>
+            <a href="assets/Piyush-Kumar-Resume.pdf" download>resume.pdf</a>
+            <a href="#top">top ↑</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chart Hover Tooltip -->
+  <div class="chart-tooltip" id="chartTooltip" role="tooltip"></div>
+
+  <!-- Certificate Lightbox Modal -->
+  <div
+    class="modal-backdrop"
+    id="modal-certificate"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="certModalTitle"
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="certModalTitle">Internship Completion Certificate — 3Skill Training</h3>
+        <div class="modal-header-actions">
+          <button type="button" class="btn btn-outline btn-sm" data-copy="ID-INTERN262680">
+            Copy ID
+          </button>
+          <a
+            href="assets/Certificate-INTERN262680-Piyush-Kumar.pdf"
+            download="Certificate_INTERN262680_Piyush_Kumar.pdf"
+            class="btn btn-primary btn-sm"
+          >
+            Download PDF ↓
+          </a>
+          <button type="button" class="modal-close" data-close-modal aria-label="Close modal">×</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <img
+          src="assets/certificate-preview.png"
+          alt="Full-resolution preview of 3Skill Training Internship Completion Certificate for Piyush Kumar"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Resume Preview Modal -->
+  <div
+    class="modal-backdrop"
+    id="modal-resume"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="resumeModalTitle"
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="resumeModalTitle">Resume — Piyush Kumar</h3>
+        <div class="modal-header-actions">
+          <a
+            href="assets/Piyush-Kumar-Resume.pdf"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-outline btn-sm"
+          >
+            Open PDF ↗
+          </a>
+          <a
+            href="assets/Piyush-Kumar-Resume.pdf"
+            download="Piyush_Kumar_Resume.pdf"
+            class="btn btn-primary btn-sm"
+          >
+            Download PDF ↓
+          </a>
+          <button type="button" class="modal-close" data-close-modal aria-label="Close modal">×</button>
+        </div>
+      </div>
+      <div class="modal-body is-resume">
+        <img
+          src="assets/resume-preview.png"
+          alt="Preview of Piyush Kumar's resume PDF"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
